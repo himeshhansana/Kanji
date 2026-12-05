@@ -78,7 +78,9 @@ body {
   background-color: var(--bg-page);
   color: var(--text-primary);
   line-height: 1.55;
+  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
 }
 
 [lang="ja"] {
@@ -1908,6 +1910,85 @@ button {
   border-color: rgba(239, 68, 68, 0.35);
 }
 
+.setting-dev-card {
+  border-color: rgba(79, 125, 243, 0.35);
+}
+
+/* ==========================================================================
+   Developer Credit Footer
+   ========================================================================== */
+
+.app-footer {
+  margin-top: 36px;
+  padding: 20px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  background:
+    radial-gradient(circle at right center, rgba(79, 125, 243, 0.08), transparent 55%),
+    var(--bg-surface);
+}
+
+.footer-credit-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.footer-badge {
+  display: inline-block;
+  width: fit-content;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-purple);
+  background: var(--accent-purple-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.footer-dev-name {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.footer-feedback-note {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.footer-contact {
+  display: flex;
+  align-items: center;
+}
+
+.footer-phone-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-blue-soft);
+  color: var(--accent-blue);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+  border: 1px solid rgba(79, 125, 243, 0.25);
+  transition: all var(--transition);
+}
+
+.footer-phone-btn:hover {
+  background: var(--accent-gradient);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
 /* ==========================================================================
    Modal & Toast
    ========================================================================== */
@@ -1979,12 +2060,17 @@ button {
 }
 
 /* ==========================================================================
-   Responsive Breakpoints (Tablet & Mobile)
+   Responsive Breakpoints (Tablet, Mobile & Small Devices)
    ========================================================================== */
 
-@media (max-width: 1024px) {
+@media (max-width: 1120px) {
   .modes-grid,
-  .secondary-grid,
+  .secondary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
   .history-two-col {
     grid-template-columns: 1fr;
   }
@@ -2015,7 +2101,7 @@ button {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 12px 16px;
+    padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
     background: var(--bg-surface);
     border-bottom: 1px solid var(--border-color);
   }
@@ -2025,26 +2111,31 @@ button {
     align-items: center;
     gap: 10px;
     cursor: pointer;
+    min-width: 0;
   }
 
   .mobile-brand-title {
     font-weight: 800;
-    font-size: 0.96rem;
+    font-size: 0.94rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .mobile-header-actions {
     display: flex;
     align-items: center;
     gap: 8px;
+    flex-shrink: 0;
   }
 
   .icon-btn {
-    width: 36px;
-    height: 36px;
+    width: 40px;
+    height: 40px;
     border-radius: 10px;
     border: 1px solid var(--border-color);
     background: var(--bg-subtle);
-    font-size: 1rem;
+    font-size: 1.05rem;
     display: grid;
     place-items: center;
   }
@@ -2056,8 +2147,9 @@ button {
 
   .main-content {
     margin-left: 0;
-    padding: 20px 16px 94px;
+    padding: 18px 16px calc(98px + env(safe-area-inset-bottom));
     max-width: 100%;
+    overflow-x: hidden;
   }
 
   .mobile-bottom-nav {
@@ -2070,8 +2162,8 @@ button {
     grid-template-columns: repeat(5, 1fr);
     background: var(--bg-surface);
     border-top: 1px solid var(--border-color);
-    padding: 6px 4px;
-    box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.06);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.08);
   }
 
   .bottom-nav-btn {
@@ -2081,8 +2173,10 @@ button {
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     gap: 2px;
-    padding: 6px 4px;
+    min-height: 46px;
+    padding: 5px 4px;
     font-size: 0.72rem;
     font-weight: 600;
     border-radius: 10px;
@@ -2100,11 +2194,16 @@ button {
   .hero-banner {
     flex-direction: column;
     align-items: flex-start;
-    padding: 22px;
+    padding: 22px 18px;
   }
 
   .hero-emblem {
     display: none;
+  }
+
+  .modes-grid,
+  .secondary-grid {
+    grid-template-columns: 1fr;
   }
 
   .quiz-options-grid {
@@ -2116,23 +2215,204 @@ button {
   }
 
   .toast {
-    bottom: 78px;
+    bottom: calc(76px + env(safe-area-inset-bottom));
     right: 16px;
     left: 16px;
     text-align: center;
   }
 }
 
+@media (max-width: 640px) {
+  .section-title {
+    font-size: 1.4rem;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .stat-card {
+    padding: 14px;
+  }
+
+  .stat-value {
+    font-size: 1.38rem;
+  }
+
+  .sets-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .study-topbar {
+    gap: 10px;
+  }
+
+  .study-topbar-info {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .kanji-pill-strip {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+
+  .kanji-mini-pill {
+    width: 100%;
+    height: 42px;
+  }
+
+  .revision-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .revision-tab {
+    justify-content: space-between;
+    padding: 10px 12px;
+    font-size: 0.82rem;
+  }
+
+  .revision-chips-grid {
+    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  }
+
+  .exam-results-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .setting-row-card {
+    padding: 18px;
+  }
+
+  .pass-mark-control {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .pass-mark-control input[type="range"] {
+    flex: 1;
+  }
+
+  .app-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 18px;
+  }
+
+  .footer-phone-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
 @media (max-width: 520px) {
   .flashcard {
-    min-height: 380px;
+    min-height: 420px;
   }
 
   .flashcard-face {
     padding: 18px 16px;
+    overflow-y: auto;
+  }
+
+  .flashcard-detail-row,
+  .back-row {
+    flex-wrap: wrap;
+    gap: 4px 10px;
+  }
+
+  .controls-primary-row,
+  .controls-secondary-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .controls-primary-row .btn,
+  .controls-secondary-row .btn {
+    min-height: 44px;
+    padding: 10px 8px;
+    font-size: 0.82rem;
+    text-align: center;
   }
 
   .quiz-question-card {
-    padding: 18px;
+    padding: 18px 16px;
+  }
+
+  .quiz-option-btn {
+    padding: 13px 14px;
+    min-height: 52px;
+  }
+
+  .quiz-nav-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .quiz-nav-footer > .btn,
+  .quiz-nav-right,
+  .exam-footer-left {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .quiz-nav-right .btn,
+  .exam-footer-left .btn {
+    flex: 1;
+  }
+
+  .exam-nav-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .exam-nav-num {
+    height: 36px;
+  }
+
+  .review-item {
+    padding: 12px;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .review-kanji {
+    width: 44px;
+    height: 44px;
+    font-size: 1.7rem;
+  }
+
+  .results-summary-card {
+    padding: 22px 16px;
+  }
+
+  .results-score-ring {
+    width: 145px;
+    height: 145px;
+  }
+
+  .progress-table th,
+  .progress-table td {
+    padding: 10px 8px;
+    font-size: 0.82rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .stats-grid,
+  .revision-tabs {
+    grid-template-columns: 1fr;
+  }
+
+  .bottom-nav-btn {
+    font-size: 0.66rem;
   }
 }

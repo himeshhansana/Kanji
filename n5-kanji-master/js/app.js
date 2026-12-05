@@ -432,6 +432,16 @@ const App = {
             Reset Progress
           </button>
         </div>
+
+        <div class="card setting-row-card setting-dev-card">
+          <div class="setting-info">
+            <h3>About &amp; Developer</h3>
+            <p>Developed by <strong>Himesh Hansana Gunarathna</strong>. If there is any mistake or issue, please inform me.</p>
+          </div>
+          <a href="tel:074025908" class="btn btn-soft">
+            📞 074025908
+          </a>
+        </div>
       </div>
     `;
   },
