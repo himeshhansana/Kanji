@@ -242,6 +242,7 @@ const StudyModule = {
           id="study-flashcard"
           class="flashcard ${this.isFlipped ? "is-flipped" : ""}"
           onclick="StudyModule.toggleFlip()"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();StudyModule.toggleFlip();}"
           role="button"
           tabindex="0"
           aria-label="Kanji flashcard. Click to flip."
